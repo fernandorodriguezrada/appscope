@@ -1,26 +1,56 @@
-# apphub
+<p align="center">
+  <img src="docs/assets/banner.png" alt="apphub — Fedora Linux Terminal App Hub" width="100%">
+</p>
 
-A lightweight Rust (`ratatui` + `crossterm`) terminal app hub for Fedora Linux.
+<p align="center">
+  <a href="#preview">Preview</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#controls">Controls</a> ·
+  <a href="#build--install">Build &amp; Install</a> ·
+  <a href="#palette">Palette</a>
+</p>
 
-Manage running processes (grouped by RAM with friendly Flatpak names), installed Flatpaks, and user-installed RPMs from one fast TUI — works both in translucent terminals (Kitty / Noctalia style) and over a bare `Ctrl+Alt+F3` TTY.
+---
+
+## Preview
+
+<p align="center">
+  <img src="docs/assets/screenshot-running.png" alt="apphub Running tab showing processes grouped by RAM" width="100%">
+  <sub><strong>1 · Running</strong> — processes grouped by RAM directly from <code>/proc</code>, Flatpak name resolution, and critical process warnings</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/assets/screenshot-flatpak.png" alt="apphub Flatpak tab with structured details card">
+      <p align="center"><sub><strong>2 · Flatpak</strong> — installed Flatpaks and details card</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/assets/screenshot-rpm.png" alt="apphub RPM tab with user-installed packages">
+      <p align="center"><sub><strong>3 · RPM</strong> — user-installed RPMs via <code>dnf -C repoquery</code></sub></p>
+    </td>
+  </tr>
+</table>
 
 ## Features
 
+A lightweight Rust (`ratatui` + `crossterm`) terminal app hub for Fedora Linux — works in translucent terminals (Kitty / Noctalia style) and over a bare `Ctrl+Alt+F3` TTY.
+
 - **Running tab (`1`)**
-  - Reads `/proc` directly in Rust (zero `ps`/`awk` forks)
-  - Groups subprocesses by app with total summed RAM and live refresh
-  - Resolves running Flatpaks and their child processes to friendly app names (`flatpak kill` on close)
-  - Categorized Nerd Font icons (Flatpak, Docker/Podman, Node/JS, Python, Shells/Terminals, Browsers, Audio/Media, Fedora/RPM)
-  - Red `⚠` badges on core desktop/session processes with a 5-second countdown safety bar
+  - Reads `/proc` directly in Rust (zero `ps`/`awk` forks).
+  - Groups subprocesses by app with total summed RAM and live refresh.
+  - Resolves running Flatpaks and their child processes to friendly app names (`flatpak kill` on close).
+  - Categorized Nerd Font icons (Flatpak, Docker/Podman, Node/JS, Python, Shells/Terminals, Browsers, Audio/Media, Fedora/RPM).
+  - Red `⚠` badges on core desktop/session processes with a 5-second countdown safety bar.
 - **Flatpak tab (`2`)**
-  - Background-preloaded list of installed Flatpaks (sorted alphabetically)
-  - Clean structured details card (`App ID`, `Version`, `Size`, `Scope`, `Origin`, `Branch`, `Arch`)
-  - In-app uninstall confirmation using polkit
+  - Background-preloaded list of installed Flatpaks (sorted alphabetically).
+  - Clean structured details card (`App ID`, `Version`, `Size`, `Scope`, `Origin`, `Branch`, `Arch`).
+  - In-app uninstall confirmation using polkit.
 - **RPM tab (`3`)**
-  - Background-preloaded list of `--userinstalled` RPMs via `dnf -C repoquery`
-  - Clean structured details card (human-readable sizes, summary, version, license, description)
-  - Two-step removal flow: focused warning popup with 5-second countdown bar for core packages, then full-screen DNF-colored review screen with per-package `⚠` tags
-  - Uses `pkexec dnf remove -y` so authentication happens via polkit popup without dropping to the raw terminal
+  - Background-preloaded list of `--userinstalled` RPMs via `dnf -C repoquery`.
+  - Clean structured details card (human-readable sizes, summary, version, license, description).
+  - Two-step removal flow: focused warning popup with 5-second countdown bar for core packages, then full-screen DNF-colored review screen with per-package `⚠` tags.
+  - Uses `pkexec dnf remove -y` so authentication happens via polkit popup without dropping to the raw terminal.
 - **Responsive layout:** stacks vertically when narrow (half-screen tiling split) and side-by-side when wide.
 - **Live search:** filter with `/`; `↑`/`↓` navigation works while typing. Clears automatically on tab switch and after uninstall.
 
@@ -41,6 +71,14 @@ Manage running processes (grouped by RAM with friendly Flatpak names), installed
 Requirements: Rust toolchain (`cargo`), `flatpak`, `dnf` (Fedora), `pkexec` (polkit), and a Nerd Font for category glyphs.
 
 ```bash
+git clone https://github.com/fernandorodriguezrada/apphub.git
+cd apphub
 cargo build --release
 install -Dm755 target/release/apphub ~/.local/bin/apphub
 ```
+
+## Palette
+
+<p align="center">
+  <img src="docs/assets/palette.png" alt="apphub Noctalia monochrome and semantic color palette" width="100%">
+</p>
