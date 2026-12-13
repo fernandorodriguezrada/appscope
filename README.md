@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="appscope — Fedora Linux Terminal App Scope" width="100%">
+  <img src="docs/assets/banner-appscope.png" alt="appscope — Fedora Linux Terminal App Scope" width="100%">
 </p>
 
 <p align="center">
