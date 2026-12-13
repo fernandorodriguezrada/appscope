@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="apphub — Fedora Linux Terminal App Hub" width="100%">
+  <img src="docs/assets/banner.png" alt="appscope — Fedora Linux Terminal App Scope" width="100%">
 </p>
 
 <p align="center">
@@ -15,18 +15,18 @@
 ## Preview
 
 <p align="center">
-  <img src="docs/assets/screenshot-running.png" alt="apphub Running tab showing processes grouped by RAM" width="100%">
+  <img src="docs/assets/screenshot-running.png" alt="appscope Running tab showing processes grouped by RAM" width="100%">
   <sub><strong>1 · Running</strong> — processes grouped by RAM directly from <code>/proc</code>, Flatpak name resolution, and critical process warnings</sub>
 </p>
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/assets/screenshot-flatpak.png" alt="apphub Flatpak tab with structured details card">
+      <img src="docs/assets/screenshot-flatpak.png" alt="appscope Flatpak tab with structured details card">
       <p align="center"><sub><strong>2 · Flatpak</strong> — installed Flatpaks and details card</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/assets/screenshot-rpm.png" alt="apphub RPM tab with user-installed packages">
+      <img src="docs/assets/screenshot-rpm.png" alt="appscope RPM tab with user-installed packages">
       <p align="center"><sub><strong>3 · RPM</strong> — user-installed RPMs via <code>dnf -C repoquery</code></sub></p>
     </td>
   </tr>
@@ -71,14 +71,14 @@ A lightweight Rust (`ratatui` + `crossterm`) terminal app hub for Fedora Linux �
 Requirements: Rust toolchain (`cargo`), `flatpak`, `dnf` (Fedora), `pkexec` (polkit), and a Nerd Font for category glyphs.
 
 ```bash
-git clone https://github.com/fernandorodriguezrada/apphub.git
-cd apphub
+git clone https://github.com/fernandorodriguezrada/appscope.git
+cd appscope
 cargo build --release
-install -Dm755 target/release/apphub ~/.local/bin/apphub
+install -Dm755 target/release/appscope ~/.local/bin/appscope
 ```
 
 ## Palette
 
 <p align="center">
-  <img src="docs/assets/palette.png" alt="apphub Noctalia monochrome and semantic color palette" width="100%">
+  <img src="docs/assets/palette.png" alt="appscope Noctalia monochrome and semantic color palette" width="100%">
 </p>

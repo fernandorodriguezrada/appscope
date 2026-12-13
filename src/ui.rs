@@ -101,7 +101,7 @@ fn draw_header(frame: &mut Frame, app: &App, area: Rect) -> [Rect; 3] {
     frame.render_widget(header_block, area);
 
     let compact = inner.width < 88;
-    let brand_w = if compact { 9 } else { 10 };
+    let brand_w = if compact { 11 } else { 12 };
     let gauge_w = if compact { 16 } else { 26 };
 
     let cols = Layout::default()
@@ -114,8 +114,8 @@ fn draw_header(frame: &mut Frame, app: &App, area: Rect) -> [Rect; 3] {
         .split(inner);
 
     let brand = Paragraph::new(Line::from(vec![
-        Span::styled(if compact { "◆ " } else { " ◆ " }, Style::default().fg(FG)),
-        Span::styled("apphub", Style::default().fg(FG).add_modifier(Modifier::BOLD)),
+        Span::styled(if compact { "◎ " } else { " ◎ " }, Style::default().fg(FG)),
+        Span::styled("appscope", Style::default().fg(FG).add_modifier(Modifier::BOLD)),
     ]));
     frame.render_widget(brand, cols[0]);
 
